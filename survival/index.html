@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Survie sur l’île</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back-link" href="../">← Jeu laser</a>
+      <h1>Survie sur l’île</h1>
+      <button id="restart" class="restart" type="button">Recommencer</button>
+    </header>
+
+    <section class="status" aria-label="État du joueur">
+      <div><span>Jour</span><strong id="day">1</strong></div>
+      <div><span>Moment</span><strong id="phase">Jour</strong></div>
+      <div><span>Vie</span><strong id="health">100</strong></div>
+      <div><span>Faim</span><strong id="hunger">100</strong></div>
+    </section>
+
+    <div class="objective">
+      <strong>Objectif :</strong> construis un abri et un feu de camp, puis survis à 3 nuits.
+      <span id="objective-progress">Nuits survécues : 0/3</span>
+    </div>
+
+    <div id="island" class="island" role="grid" aria-label="Carte de l’île"></div>
+
+    <div class="game-panels">
+      <section class="panel">
+        <h2>Dans ton sac</h2>
+        <div class="inventory">
+          <span>🪵 Bois <strong id="wood">0</strong></span>
+          <span>🪨 Pierre <strong id="stone">0</strong></span>
+          <span>🫐 Baies <strong id="berries">0</strong></span>
+        </div>
+        <div class="actions">
+          <button id="shelter" type="button">Construire un abri <small>6 bois · 2 pierres</small></button>
+          <button id="fire" type="button">Allumer un feu <small>2 bois · 2 pierres</small></button>
+          <button id="eat" type="button">Manger des baies <small>+30 faim</small></button>
+        </div>
+      </section>
+
+      <section class="panel status-panel">
+        <h2>Journal de bord</h2>
+        <p id="log" role="status">Tu as échoué sur une île. Explore pour trouver des ressources.</p>
+        <p class="hint">Déplace-toi avec les flèches ou ZQSD. Marcher sur une ressource la ramasse automatiquement.</p>
+      </section>
+    </div>
+
+    <div class="touch-controls" aria-label="Contrôles tactiles">
+      <button data-move="left" aria-label="Aller à gauche">◀</button>
+      <button data-move="up" aria-label="Aller en haut">▲</button>
+      <button data-move="down" aria-label="Aller en bas">▼</button>
+      <button data-move="right" aria-label="Aller à droite">▶</button>
+    </div>
+
+    <div id="end-screen" class="end-screen hidden" role="dialog" aria-modal="true" aria-labelledby="end-title">
+      <div class="end-card">
+        <h2 id="end-title"></h2>
+        <p id="end-text"></p>
+        <button id="play-again" type="button">Rejouer</button>
+      </div>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
