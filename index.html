@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laser 9x9</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <header>
+      <h1>Laser 9x9</h1>
+      <div class="stats">
+        <span>Survie : <strong id="score">0</strong>s</span>
+        <span>Meilleur : <strong id="best">0</strong>s</span>
+      </div>
+    </header>
+
+    <div id="grid" class="grid" aria-label="Grille 9 par 9"></div>
+
+    <div id="message" class="message">
+      <h2 id="message-title">Évite les lasers</h2>
+      <p id="message-text">Bouge avec les flèches ou ZQSD. Les cases rouges doivent être évitées.</p>
+      <button id="start-button">Commencer</button>
+    </div>
+
+    <div class="touch-controls" aria-label="Contrôles tactiles">
+      <button data-key="ArrowLeft" aria-label="Gauche">◀</button>
+      <button data-key="ArrowUp" aria-label="Haut">▲</button>
+      <button data-key="ArrowDown" aria-label="Bas">▼</button>
+      <button data-key="ArrowRight" aria-label="Droite">▶</button>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
